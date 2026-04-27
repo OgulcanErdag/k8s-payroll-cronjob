@@ -1,0 +1,58 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: payroll-cronjob
+  namespace: payroll
+  labels:
+    app.kubernetes.io/name: payroll
+spec:
+  schedule: "*/5 * * * *"
+  timeZone: "Europe/Berlin"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  startingDeadlineSeconds: 300
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/name: payroll
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: payroll-sa
+          securityContext:
+            runAsUser: 1001
+            runAsGroup: 1001
+            fsGroup: 1001
+          containers:
+            - name: payroll
+              image: ogierdag/lohnabrechnung-sender:1.0.0
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: SMTP_HOST
+                  value: "smtp.gmail.com"
+                - name: SMTP_PORT
+                  value: "587"
+                - name: MAIL_RECIPIENT
+                  value: "yoor-mail@gmail.com"
+                - name: EMPLOYEE_NAME
+                  value: "Your Name"
+              envFrom:
+                - secretRef:
+                    name: smtp-credentials
+              volumeMounts:
+                - name: payroll-data
+                  mountPath: /data
+              resources:
+                requests:
+                  cpu: "100m"
+                  memory: "128Mi"
+                limits:
+                  cpu: "500m"
+                  memory: "256Mi"
+          volumes:
+            - name: payroll-data
+              persistentVolumeClaim:
+                claimName: payroll-pvc
