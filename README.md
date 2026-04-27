@@ -13,8 +13,6 @@
 [![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-[Overview](#overview) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Step-by-Step Guide](./SOLUTION.md) · [Tech Stack](#tech-stack) · [What I Learned](#what-i-learned)
-
 </div>
 
 ---
