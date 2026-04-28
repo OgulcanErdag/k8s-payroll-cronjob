@@ -46,7 +46,7 @@ data/
 test-data/
 
 # ============================
-# SECRETS - ASLA PUSH ETME!
+# SECRETS 
 # ============================
 *.key
 *.pem
