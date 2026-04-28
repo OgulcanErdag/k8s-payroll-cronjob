@@ -1,0 +1,55 @@
+# ============================
+# TERRAFORM
+# ============================
+**/.terraform/
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# ============================
+# PYTHON
+# ============================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# ============================
+# EDITOR & OS
+# ============================
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ============================
+# LOCAL BUILDS
+# ============================
+*.pdf
+data/
+test-data/
+
+# ============================
+# SECRETS - ASLA PUSH ETME!
+# ============================
+*.key
+*.pem
+.env
+.env.local
+secrets/
