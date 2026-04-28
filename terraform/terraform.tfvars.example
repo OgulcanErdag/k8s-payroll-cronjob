@@ -1,0 +1,17 @@
+kube_context = "kubernetes-admin@kubernetes"
+
+image_repository = "ogierdag/lohnabrechnung-sender"
+image_tag        = "1.0.0"
+
+cron_schedule = "*/5 * * * *"
+
+smtp_host = "smtp.gmail.com"
+smtp_port = 587
+smtp_user = "your-mail@gmail.com"
+
+# IMPORTANT: Use a Gmail App Password, NOT your normal password!
+# Generate at: https://myaccount.google.com/apppasswords
+smtp_password = "xxxx xxxx xxxx xxxx"
+
+mail_recipient = "recipient@example.com"
+employee_name  = "Max Mustermann"
