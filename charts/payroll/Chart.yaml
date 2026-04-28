@@ -1,0 +1,9 @@
+apiVersion: v2
+name: payroll
+description: Lohnabrechnung CronJob Helm Chart
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+maintainers:
+  - name: Ogulcan
+    url: https://ogulcan-erdag.com

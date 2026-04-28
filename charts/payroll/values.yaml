@@ -1,0 +1,46 @@
+image:
+  reposistory: ogierdag/lohnabrechnung-sender
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+cronjob:
+  # For testing: every 5 minutes
+  # For production: "0 8 28 * *" (every 28th at 08:00)
+  schedule: "*/5 * * * *"
+  timeZone: "Europe/Berlin"
+  concurrencyPolicy: "Forbid"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  backoffLimit: 2
+  restartPolicy: "OnFailure"
+  startingDeadlineSeconds: 300
+
+smtp:
+  host: "smtp.gmail.com"
+  port: "587"
+
+mail:
+  recipient: "ogierdag@hotmail.com"
+  employeeName: "Ogi Bey"
+
+secret:
+  # The actual secret is created by Terraform — we only reference its name here
+  name: "smtp-credentials"
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "128Mi"
+  limits:
+    cpu: "500m"
+    memory: "256Mi"
+
+persistence:
+  enabled: true
+  size: "1Gi"
+  storageClass: ""
+  accessMode: "ReadWriteOnce"
+
+serviceAccount:
+  create: true
+  name: "payroll-sa"
